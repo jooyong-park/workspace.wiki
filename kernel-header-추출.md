@@ -4,6 +4,6 @@ glibc 나 uClibc 가 대표적으로 사용하고 있는 라이브러리
 
 header가 어떤 CPU architecture에 사용되지는지, 어디에 설치할지만 결정 후 아래 명령을 실행
 ex) arm architecture, /develop/header 위치에 설치
-### > make headers_install ARCH=arm INSTALL_HDR_PATH=/develop/header> 
+### > make headers_install ARCH=arm INSTALL_HDR_PATH=/develop/header
 
 make headers_install_all
