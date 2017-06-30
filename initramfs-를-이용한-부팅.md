@@ -42,10 +42,14 @@ am335x 보드를 설정하는 방법에 대한 자세한 안내는 [iEM-AM335x-�
 
        $ source bsp/env-4.9.4.env
 
-### devfs2 바이너리 생성하기 <a id="devfs2">
+<a id="devfs2">
+
+### devfs2 바이너리 생성하기
 [devfs2 바이너리 생성 가이드](/환경설정.md)를 참고하여 devfs2 바이너리 파일을 생성하세요.
 
-## initramfs 생성하기 <a id="create-initramfs">
+<a id="create-initramfs">
+
+## initramfs 생성하기
 [사전 작업](#prerequisites)이 완료 되었다면, initramfs 파일 시스템 이미지를 생성해야 합니다. 파일 시스템 이미지를 생성하려면 다음의 안내를 따라 수행하세요.
 
 1. 터미널에서 아래에 안내된 디렉토리로 이동하세요.
