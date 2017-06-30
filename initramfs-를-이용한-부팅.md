@@ -5,6 +5,8 @@
 3. [커널 빌드하기](#build-kernel)
 4. [커널 이미지 복사하기](#copy-kernel)
 
+> NOTE: 인지하고 있는 [문제점](#known-issues)에 대해 확인해 보세요.
+
 ## Prerequisites
 
 initramfs를 이용하여 AM335x 평가 보드를 부팅하기 위해서는 다음과 같이 두 가지 사전 작업을 수행해야 합니다.
@@ -98,7 +100,9 @@ am335x 보드를 설정하는 방법에 대한 자세한 안내는 [iEM-AM335x-�
 10. initramfs.cpio 파일이 생성되었는지 확인하세요.
 
 
-## 커널 빌드하기 <a id="build-kernel">
+<a id="build-kernel">
+
+## 커널 빌드하기
 다음의 안내를 따라 am355x 평가 보드에 올릴 커널에 initramfs 이미지를 포함하여 빌드하세요.
 
 1. 터미널에서 아래에 안내된 디렉토리로 이동하세요.
@@ -132,7 +136,10 @@ am335x 보드를 설정하는 방법에 대한 자세한 안내는 [iEM-AM335x-�
        $ ./make.sh
 5. uImage.am335x 파일이 생성되었는지 확인하세요.
 
-## 커널 이미지 복사하기 <a id="copy-kernel">
+
+<a id="copy-kernel">
+
+## 커널 이미지 복사하기
 다음의 안내를 따라 [커널 빌드하기](#build-kernel) 단계에서 생성된 커널 이미지를 am335x 평가 보드로 복사하세요.
 
 1. am355x 평가 보드와 작업하고 있는 PC를 UART 케이블로 연결하세요.
@@ -189,6 +196,8 @@ am335x 보드를 설정하는 방법에 대한 자세한 안내는 [iEM-AM335x-�
 ```
 http://192.168.2.185/webdav or hit enter for none.
 ```
+
+<a id="known-issues">
 
 ## 문제점
 
