@@ -1,9 +1,16 @@
-## prerequisite
+Initramfs (initial RAM file system)를 이용하여 am335x 평가 보드를 부팅하는 방법에 대해 안내하는 문서입니다.
 
-### am335x 보드 세팅
+## Prerequisites
+initramfs를 이용하여 AM335x 평가 보드를 부팅하기 위해서는 다음과 
+
+- [am335x 보드 설정하기](#am335x-board)
+- [빌드 환경 구성하기](#빌드-환경-구성하기) 
+
+### am335x 보드 설정하기 <a id="am335x-board">
+
 	iEM-AM335x-매뉴얼-V1_2-20161223.pdf
 
-### 빌드 환경
+### 빌드 환경 구성하기 <a id="setup-env">
         $ mkdir <작업폴더>
         $ cd <작업폴더>
         $ git clone http://git.falinux.com:10080/wos/am335x.git
