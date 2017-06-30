@@ -18,17 +18,35 @@
         $ ./make.sh menuconfig
 
 >Filesystem images
-
+>
 >[*] tar the root filesystem
 
         $ ./make.sh
         $ ./make.sh image
         $ cd ../output-buildroot-2016.08.1/images/
+        $ sudo tar -C /destination/of/extraction -xf images/rootfs.tar
+        $ cd /destination/of/extraction
+
+> **디렉토리 구조**
+>
+> - bin  dev  etc  init  lib  lib32  linuxrc  mnt  proc  root  run  sbin  sys  tmp  usr  var
+> - copy davfs 빌드 이미지 : sbin, usr
+
+        $ find . -print0 | cpio --null -ov --format=newc > ../bsp/kernel/linux-4.4.36/initramfs.cpio
+
+## kernel 빌드
+
+        $ cd <작업폴더/am335x/bsp/kernel/linux-4.4.36>
+        $ ./make-am335x.sh menuconfig
+
+>Linux/arm 4.4.36 Kernel Configuration
+>
+> -General setup  ---> 
+> -[*] Initial RAM filesystem and RAM disk (initramfs/initrd) support
+> -(cpio생성파일경로)    Initramfs source file(s) 
+
         $ ./make.sh
-        $ ./make.sh
-        $ ./make.sh
-        $ ./make.sh
-        $ ./make.sh
+
 ## davfs2 file download & build
 
         $ wget http://download.savannah.nongnu.org/releases/davfs2/davfs2-1.5.4.tar.gz
