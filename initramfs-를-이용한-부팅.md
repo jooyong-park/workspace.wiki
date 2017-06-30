@@ -17,9 +17,10 @@
         $ ./make.sh defconfig
         $ ./make.sh menuconfig
 
->Filesystem images
+>Buildroot 2016.08.1 Configuration
 >
->[*] tar the root filesystem
+>- Filesystem images
+>-   [*] tar the root filesystem
 
         $ ./make.sh
         $ ./make.sh image
@@ -41,42 +42,22 @@
 
 >Linux/arm 4.4.36 Kernel Configuration
 >
-> -General setup  ---> 
-> -[*] Initial RAM filesystem and RAM disk (initramfs/initrd) support
-> -(cpio생성파일경로)    Initramfs source file(s) 
+> - General setup  ---> 
+> -   [*] Initial RAM filesystem and RAM disk (initramfs/initrd) support
+> -   (cpio생성파일경로)    Initramfs source file(s) 
 
         $ ./make.sh
 
-## davfs2 file download & build
-
-        $ wget http://download.savannah.nongnu.org/releases/davfs2/davfs2-1.5.4.tar.gz
-        $ tar xvf davfs2-1.5.4.tar.gz
-        $ cd davfs2-1.5.4
-        $ ./configure --host=arm-buildroot-linux-gnueabihf --with-neon=/home/jooyongpark/gitlab/am335x/neon-0.30.2/image/usr/local ac_cv_func_malloc_0_nonnull=yes
-        $ make
-        $ make DESTDIR=<destdir>  install
-
-------------------------------------------------------
-    Configuration for building davfs2 1.5.4:
-
-    Install Prefix:            /usr/local
-    Compiler:                  arm-buildroot-linux-gnueabihf-gcc
-    Large File Support:        yes
-    Neon Library:              library in /usr/local (0.30.2)
-                               SSL is not supported by neon
-    National Language Support: libc
-------------------------------------------------------
-
 ## 이미지 copy
 
-보드 console	
-        $ nfsmnt -->아이피주소 변경 후 빌드 된 이미지 폴더로 이동
-		$ cp -rf <이미지> <루트 />
-		
-## 테스트 방법
+보드 console (bootram_fat_ram의 fdt, bootm 로딩 위치 변경 후 이미지 다운로드)
 
-보드 console
-		$ mkdir <마운트 될 폴더>
-		$ mount.davfs <webdav 주소> <마운트 될 폴더>
+        $ edit bootram_fat_ram
+        $ bootram_fat_ram=echo; echo Booting from eMMC (FAT32 Area bootting) ...; fatload mmc 1:1 0x83000000 ${fdtfile}; fatload mmc 1:1 0x81000000 ${kernelfile}; fatload mmc 1:1 0x82000000 ${ramdiskfile}; bootm 0x81000000 - 0x83000000
+	$ saveenv
+
 		
-		
+## 문제점
+
+부팅 후 webdav 접속시 ID/password 입력 에러시 재입력 불가
+webdav 접속 후 init 실행 에러( 권한 문제로 추정됨)
