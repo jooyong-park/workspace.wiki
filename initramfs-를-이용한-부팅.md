@@ -20,7 +20,7 @@ initramfs를 이용하여 AM335x 평가 보드를 부팅하기 위해서는 다�
 ### am335x 보드 설정하기
 
 부팅을 테스트 하는 하드웨어로 사용되는 am335x 보드를 사용할 수 있는 상태로 준비해야 합니다.
-am335x 보드를 설정하는 방법에 대한 자세한 안내는 [iEM-AM335x-매뉴얼-V1_2-20161223.pdf](https://svn.falinux.com/falinux/1602_0030_EIM_AM335x/doc/1602-0030-iEM-AM335x-%eb%a7%a4%eb%89%b4%ec%96%bc-V1_2-20161223.docx) 문서를 참고하세요.
+am335x 보드를 설정하는 방법에 대한 자세한 안내는 [1602-0030-iEM-AM335x-매뉴얼-V1_2-20161223.docx](https://svn.falinux.com/falinux/1602_0030_EIM_AM335x/doc/1602-0030-iEM-AM335x-%eb%a7%a4%eb%89%b4%ec%96%bc-V1_2-20161223.docx) 문서를 참고하세요.
 
 <a id="setup-env">
 
@@ -208,4 +208,4 @@ http://192.168.2.185/webdav or hit enter for none.
 다음은 initramfs를 통해 am355x 평가 보드를 부팅할 때 발생하는 문제점입니다.
 
 - am355x 평가 보드 부팅 후 webdav 접속 시 ID/Password를 잘못 입력하면, 재입력이 불가합니다. 로그인 인증이 실패하면 am355x 보드를 리셋하세요.
-- webdav 접속 후 init 실행 에러(권한 문제로 추정됨)
+- webdav 접속 후 webdav에 연결 된 디렉토리내의 init 또는 /sbin/init 실행 에러발생(권한 문제로 추정됨)
